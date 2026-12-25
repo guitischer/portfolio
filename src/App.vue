@@ -6,7 +6,7 @@ import {
   ArrowUp,
   Moon,
   Sun,
-  FileText,
+  Download,
 } from "lucide-vue-next";
 import { language } from "./language";
 const lang = ref(language(localStorage.lang, navigator.language));
@@ -143,9 +143,6 @@ function toggleTheme() {
   dark.value = !dark.value;
   localStorage.theme = dark.value ? "dark" : "light";
 }
-function printCV() {
-  window.print();
-}
 </script>
 <template>
   <header id="top" class="flex items-center justify-between">
@@ -189,9 +186,14 @@ function printCV() {
             >{{ t("Falar no LinkedIn", "Get in touch") }}
             <ArrowUpRight :size="19"
           /></a>
-          <button @click="printCV">
-            <FileText :size="17" />{{ t("Currículo / PDF", "Résumé / PDF") }}
-          </button>
+          <a
+            :href="'/Guilherme-Tischer-' + lang + '.pdf'"
+            download
+            :aria-label="t('Baixar currículo em PDF', 'Download résumé as PDF')"
+          >
+            <Download :size="17" aria-hidden="true" />
+            {{ t("Currículo / PDF", "Résumé / PDF") }}
+          </a>
         </div>
       </div>
       <figure>
