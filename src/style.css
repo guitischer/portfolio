@@ -263,14 +263,54 @@ footer small {
   color: var(--accent);
   max-width: 38ch;
 }
-.guardian h4 {
+
+#deliveries h4,
+.proficiency dd {
   color: var(--accent);
+}
+.proficiency {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.proficiency div {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.proficiency dt {
+  font-weight: 750;
+}
+.proficiency dd {
+  font-weight: 650;
+  margin-top: 4px;
+}
+@media screen and (max-width: 640px) {
+  .proficiency {
+    grid-template-columns: 1fr;
+  }
+}
+@media screen and (max-width: 960px) {
+  nav {
+    gap: 16px;
+  }
 }
 .job small {
   display: block;
   margin-top: 6px;
 }
 @media print {
+  .proficiency div {
+    border: 0;
+    padding: 0;
+  }
+  .proficiency dt,
+  .proficiency dd {
+    display: inline;
+  }
+  .proficiency dd::before {
+    content: " · ";
+  }
+
   body {
     line-height: 1.32;
   }
@@ -300,7 +340,7 @@ footer small {
     --rule: #ccc;
   }
   @page {
-    margin: 12mm;
+    margin: 10mm;
   }
   article small {
     margin-top: 2px;
@@ -334,7 +374,7 @@ footer small {
   }
   section,
   footer {
-    padding: 3px 0 8px;
+    padding: 2px 0 4px;
   }
 
   .row p {
@@ -344,7 +384,7 @@ footer small {
     display: grid;
     grid-template-columns: 29% 1fr;
     gap: 12px;
-    padding: 4px 0;
+    padding: 3px 0;
     break-inside: avoid;
   }
   h4,
@@ -352,7 +392,7 @@ footer small {
     font-size: 9.5pt;
   }
   footer div a {
-    font-size: 11pt;
+    font-size: 10pt;
   }
   small,
   footer small {

@@ -25,6 +25,7 @@ const sections = computed(() => [
   t("Experiência", "Experience"),
   t("Tecnologias", "Technologies"),
   t("Formação", "Education"),
+  t("Inglês", "English"),
   t("Contato", "Contact"),
 ]);
 const institute = "Instituto SENAI de Inovação em Sistemas de Sensoriamento";
@@ -54,6 +55,36 @@ const experience = computed(() => [
     body: t(
       "Modelei processos industriais por simulação de eventos discretos no Tecnomatix Plant Simulation e processei nuvens de pontos capturadas por varredura a laser.",
       "I modeled industrial processes using discrete-event simulation in Tecnomatix Plant Simulation and processed point clouds from laser scans.",
+    ),
+  },
+]);
+const deliveries = computed(() => [
+  {
+    title: t("SaaS multi-tenant para IoT", "Multi-tenant IoT SaaS"),
+    body: t(
+      "Ajudei a desenvolver uma plataforma em que cada organização gerencia e monitora seus próprios dispositivos IoT em uma infraestrutura compartilhada.",
+      "I helped build a platform where each organization manages and monitors its own IoT devices on shared infrastructure.",
+    ),
+  },
+  {
+    title: t("Aplicativo móvel em Flutter", "Flutter mobile app"),
+    body: t(
+      "Criei gráficos para visualizar medições, implementei o armazenamento local em SQLite e ajustei a comunicação com dispositivos via Bluetooth Low Energy.",
+      "I built charts to visualize measurements, implemented local storage with SQLite and refined Bluetooth Low Energy communication with devices.",
+    ),
+  },
+  {
+    title: t("Sistemas embarcados em C++", "Embedded systems in C++"),
+    body: t(
+      "Integrei o terminal de um pulverizador agrícola ao serviço de mensagens MQTT. Melhorei a reconexão e a exibição de alertas de posicionamento por satélite.",
+      "I integrated an agricultural sprayer terminal with an MQTT messaging service. I improved reconnection handling and how the terminal displays satellite positioning alerts.",
+    ),
+  },
+  {
+    title: t("APIs REST e painéis", "REST APIs and dashboards"),
+    body: t(
+      "Criei filtros, gráficos e exportações para análise de indicadores. Implementei permissões na API e na interface e escrevi testes automatizados para as regras de negócio.",
+      "I built filters, charts and exports for analyzing metrics. I implemented permissions in the API and user interface and wrote automated tests for business rules.",
     ),
   },
 ]);
@@ -182,43 +213,12 @@ function printCV() {
         </div>
         <p>{{ item.body }}</p>
       </article>
-      <article class="row">
-        <h4>
-          {{ t("Suporte e infraestrutura", "Support and infrastructure") }}
-        </h4>
-        <p>
-          {{
-            t(
-              "Antes do SENAI, trabalhei como técnico em informática na ActiveX Informática (2015–2016) e estagiei em infraestrutura na Meta (2016–2017), com suporte e uso do Active Directory.",
-              "Before joining SENAI, I worked as an IT technician at ActiveX Informática (2015–2016) and as an infrastructure intern at Meta (2016–2017), providing support and working with Active Directory.",
-            )
-          }}
-        </p>
-      </article>
     </section>
     <section id="deliveries">
       <h3>{{ t("Entregas em destaque", "Selected work") }}</h3>
-      <article class="row guardian">
-        <h4>Guardian</h4>
-        <p>
-          {{
-            t(
-              "Participei do desenvolvimento do Guardian, uma plataforma SaaS multi-tenant para gerenciar e monitorar dispositivos IoT. Cada organização acompanha seus próprios dispositivos em um ambiente compartilhado.",
-              "I helped build Guardian, a multi-tenant SaaS platform for managing and monitoring IoT devices. Each organization can track its own devices on the shared platform.",
-            )
-          }}
-        </p>
-      </article>
-      <article class="row">
-        <h4>{{ t("Painéis e permissões", "Dashboards and permissions") }}</h4>
-        <p>
-          {{
-            t(
-              "Criei gráficos, filtros e exportações para análise de indicadores. Implementei regras de acesso na API e na interface e escrevi testes automatizados para validar as regras de negócio.",
-              "I built charts, filters and exports for analyzing metrics. I implemented access controls in the API and user interface and wrote automated tests for business rules.",
-            )
-          }}
-        </p>
+      <article v-for="item in deliveries" :key="item.title" class="row">
+        <h4>{{ item.title }}</h4>
+        <p>{{ item.body }}</p>
       </article>
     </section>
     <section id="s1">
@@ -241,10 +241,25 @@ function printCV() {
         </p>
       </div>
     </section>
+    <section id="s3">
+      <h3>{{ sections[3] }}<ArrowDown aria-hidden="true" /></h3>
+      <dl class="proficiency">
+        <div>
+          <dt>
+            {{ t("Leitura e compreensão oral", "Reading and listening") }}
+          </dt>
+          <dd>{{ t("Avançado", "Advanced") }}</dd>
+        </div>
+        <div>
+          <dt>{{ t("Escrita e conversação", "Writing and speaking") }}</dt>
+          <dd>{{ t("Intermediário", "Intermediate") }}</dd>
+        </div>
+      </dl>
+    </section>
   </main>
-  <footer id="s3">
+  <footer id="s4">
     <h3>
-      {{ sections[3]
+      {{ sections[4]
       }}<a href="#top" :aria-label="t('Voltar ao topo', 'Back to top')"
         ><ArrowUp
       /></a>
