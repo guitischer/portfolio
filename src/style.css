@@ -224,7 +224,7 @@ footer small {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .row div,
+
   .row p {
     grid-row: 2;
     grid-column: 1/-1;
@@ -258,7 +258,39 @@ footer small {
     }
   }
 }
+.employer {
+  margin-bottom: 1.2em;
+  color: var(--accent);
+  max-width: 38ch;
+}
+.guardian h4 {
+  color: var(--accent);
+}
+.job small {
+  display: block;
+  margin-top: 6px;
+}
 @media print {
+  body {
+    line-height: 1.32;
+  }
+  .hero p {
+    max-width: none;
+  }
+  .employer {
+    max-width: none;
+    margin-bottom: 5px;
+  }
+  .job small,
+  .education small {
+    margin: 0;
+  }
+  .education small {
+    display: inline;
+  }
+  .education small::before {
+    content: " · ";
+  }
   :root,
   .night {
     --bg: white;
@@ -274,7 +306,7 @@ footer small {
     margin-top: 2px;
   }
   body {
-    font-size: 9.5pt;
+    font-size: 9pt;
   }
   #app {
     width: 100%;
@@ -288,36 +320,36 @@ footer small {
   }
   .hero {
     display: grid;
-    grid-template-columns: 70% 25%;
+    grid-template-columns: 78% 18%;
     gap: 0;
     padding: 0 0 10px;
   }
   h1 {
-    font-size: 33pt;
+    font-size: 24pt;
   }
   h2,
   h3 {
-    font-size: 19pt;
-    margin: 10px 0;
+    font-size: 15pt;
+    margin: 6px 0;
   }
   section,
   footer {
     padding: 3px 0 8px;
   }
-  .row div,
+
   .row p {
     grid-area: auto;
   }
   .row {
     display: grid;
-    grid-template-columns: 26% 1fr;
+    grid-template-columns: 29% 1fr;
     gap: 12px;
-    padding: 7px 0;
+    padding: 4px 0;
     break-inside: avoid;
   }
   h4,
   strong {
-    font-size: 10pt;
+    font-size: 9.5pt;
   }
   footer div a {
     font-size: 11pt;

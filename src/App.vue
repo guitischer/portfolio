@@ -24,55 +24,79 @@ const git = "https://github.com/guitischer";
 const sections = computed(() => [
   t("Experiência", "Experience"),
   t("Tecnologias", "Technologies"),
+  t("Formação", "Education"),
   t("Contato", "Contact"),
 ]);
+const institute = "Instituto SENAI de Inovação em Sistemas de Sensoriamento";
 const experience = computed(() => [
   {
-    title: t("Painéis e relatórios", "Dashboards and reports"),
+    title: t("Analista de TI Pleno", "IT Analyst II"),
+    period: t("out. 2023 – atual", "Oct 2023 – present"),
     body: t(
-      "Desenvolvi gráficos, filtros e exportações para que os usuários possam consultar indicadores e levar os dados para planilhas.",
-      "I built charts, filters and exports so users can explore metrics and work with the data in spreadsheets.",
+      "Em projetos de pesquisa e desenvolvimento para a indústria e o agronegócio, participo da definição de requisitos e da arquitetura de software. Desenvolvo APIs REST, interfaces para máquinas agrícolas e serviços em nuvem. Integro dispositivos via MQTT e modernizo sistemas legados.",
+      "I help define requirements and software architecture for industrial and agricultural R&D projects. I build REST APIs, operator interfaces for farm machinery and cloud services. I integrate devices over MQTT and modernize legacy systems.",
     ),
-    stack: "Java · TypeScript · PHP · Vue.js",
   },
   {
-    title: t("Controle de acesso", "Access control"),
+    title: t("Desenvolvedor Full Stack Jr.", "Junior Full Stack Developer"),
+    period: t("mar. 2021 – out. 2023", "Mar 2021 – Oct 2023"),
     body: t(
-      "Implementei regras de permissão em sistemas que atendem várias organizações. Ajustei tanto as validações no servidor quanto as ações disponíveis na interface.",
-      "I implemented permission rules for multi-tenant applications, adjusting both server-side checks and the actions available in the interface.",
+      "Desenvolvi aplicações web e SaaS com Laravel, Vue.js e Spring Boot. Implementei interfaces e APIs REST, integrei bancos relacionais e participei do levantamento de requisitos.",
+      "I built web and SaaS applications with Laravel, Vue.js and Spring Boot. I implemented interfaces and REST APIs, integrated relational databases and helped gather requirements.",
     ),
-    stack: "PHP · Laravel · Vue.js",
   },
   {
-    title: t("Telemetria e integração", "Telemetry and integration"),
-    body: t(
-      "Integrei dispositivos a serviços de monitoramento via MQTT e trabalhei na sincronização de dados entre sistemas.",
-      "I connected devices to monitoring services over MQTT and worked on data synchronization across systems.",
+    title: t(
+      "Técnico em Manufatura Digital",
+      "Digital Manufacturing Technician",
     ),
-    stack: "MQTT · APIs",
-  },
-  {
-    title: t("Qualidade de software", "Software quality"),
+    period: t("jan. 2018 – mar. 2021", "Jan 2018 – Mar 2021"),
     body: t(
-      "Investiguei falhas, corrigi regras de negócio e escrevi testes automatizados para verificar o comportamento das aplicações a cada mudança.",
-      "I investigated defects, corrected business rules and wrote automated tests to check application behavior as the code changed.",
+      "Modelei processos industriais por simulação de eventos discretos no Tecnomatix Plant Simulation e processei nuvens de pontos capturadas por varredura a laser.",
+      "I modeled industrial processes using discrete-event simulation in Tecnomatix Plant Simulation and processed point clouds from laser scans.",
     ),
-    stack: "Pest · PHP · Java · Docker",
   },
+]);
+const education = computed(() => [
+  [
+    t(
+      "Arquitetura de Software e Cloud Computing",
+      "Software Architecture and Cloud Computing",
+    ),
+    t("Duas especializações", "Two postgraduate specializations"),
+    "Universidade Anhanguera São Paulo · 2024",
+  ],
+  [
+    t("Desenvolvimento de Aplicações Web", "Web Application Development"),
+    t("Especialização", "Postgraduate specialization"),
+    "Instituto Faculeste · 2022",
+  ],
+  [
+    t(
+      "Análise e Desenvolvimento de Software",
+      "Software Analysis and Development",
+    ),
+    t("Tecnólogo", "Technology degree"),
+    "Universidade do Vale do Rio dos Sinos · 2020",
+  ],
 ]);
 const skills = computed(() => [
   [t("Especialidades", "Specialties"), "PHP · Laravel · Vue.js · TypeScript"],
   [
-    t("Interfaces web", "Web interfaces"),
-    "JavaScript · React · Inertia.js · Tailwind CSS",
+    t("Web e mobile", "Web and mobile"),
+    "JavaScript · React · Next.js · Inertia.js · Tailwind CSS · Dart · Flutter",
   ],
   [
-    t("Linguagens e dados", "Languages and data"),
-    "Java · Dart · C · Rust · SQL",
+    t("APIs e dados", "APIs and data"),
+    "Node.js · NestJS · Java · Spring Boot · SQL · PostgreSQL",
   ],
   [
-    t("Integração e testes", "Integration and testing"),
-    "MQTT · Docker · Pest · Git",
+    t("IoT e embarcados", "IoT and embedded systems"),
+    "C · C++ · Rust · ISOBUS · CAN Bus · MQTT · Modbus · BLE · LoRaWAN",
+  ],
+  [
+    t("Infraestrutura e testes", "Infrastructure and testing"),
+    "AWS · Docker · Linux · Git · Pest",
   ],
 ]);
 watchEffect(() => {
@@ -124,8 +148,8 @@ function printCV() {
         <p>
           {{
             t(
-              "Crio aplicações web com Laravel, Vue.js e TypeScript. Trabalho da integração de dispositivos à visualização dos dados, com apoio de inteligência artificial no desenvolvimento.",
-              "I build web applications with Laravel, Vue.js and TypeScript. My work spans device integration and data visualization, with AI-assisted development.",
+              "Trabalho com tecnologia desde 2015 e desenvolvo software desde 2020. Crio aplicações web e integro dispositivos IoT a serviços em nuvem, com apoio de IA no desenvolvimento.",
+              "I’ve worked in IT since 2015 and in software development since 2020. I build web applications and connect IoT devices to cloud services using AI-assisted development.",
             )
           }}
         </p>
@@ -150,12 +174,51 @@ function printCV() {
     </div>
     <section id="s0">
       <h3>{{ sections[0] }}<ArrowDown aria-hidden="true" /></h3>
+      <h4 class="employer">{{ institute }}</h4>
       <article v-for="item in experience" :key="item.title" class="row">
-        <h4>{{ item.title }}</h4>
-        <div>
-          <p>{{ item.body }}</p>
-          <small>{{ item.stack }}</small>
+        <div class="job">
+          <h4>{{ item.title }}</h4>
+          <small>{{ item.period }}</small>
         </div>
+        <p>{{ item.body }}</p>
+      </article>
+      <article class="row">
+        <h4>
+          {{ t("Suporte e infraestrutura", "Support and infrastructure") }}
+        </h4>
+        <p>
+          {{
+            t(
+              "Antes do SENAI, trabalhei como técnico em informática na ActiveX Informática (2015–2016) e estagiei em infraestrutura na Meta (2016–2017), com suporte e uso do Active Directory.",
+              "Before joining SENAI, I worked as an IT technician at ActiveX Informática (2015–2016) and as an infrastructure intern at Meta (2016–2017), providing support and working with Active Directory.",
+            )
+          }}
+        </p>
+      </article>
+    </section>
+    <section id="deliveries">
+      <h3>{{ t("Entregas em destaque", "Selected work") }}</h3>
+      <article class="row guardian">
+        <h4>Guardian</h4>
+        <p>
+          {{
+            t(
+              "Participei do desenvolvimento do Guardian, uma plataforma SaaS multi-tenant para gerenciar e monitorar dispositivos IoT. Cada organização acompanha seus próprios dispositivos em um ambiente compartilhado.",
+              "I helped build Guardian, a multi-tenant SaaS platform for managing and monitoring IoT devices. Each organization can track its own devices on the shared platform.",
+            )
+          }}
+        </p>
+      </article>
+      <article class="row">
+        <h4>{{ t("Painéis e permissões", "Dashboards and permissions") }}</h4>
+        <p>
+          {{
+            t(
+              "Criei gráficos, filtros e exportações para análise de indicadores. Implementei regras de acesso na API e na interface e escrevi testes automatizados para validar as regras de negócio.",
+              "I built charts, filters and exports for analyzing metrics. I implemented access controls in the API and user interface and wrote automated tests for business rules.",
+            )
+          }}
+        </p>
       </article>
     </section>
     <section id="s1">
@@ -165,10 +228,23 @@ function printCV() {
         <p>{{ list }}</p>
       </div>
     </section>
+    <section id="s2">
+      <h3>{{ sections[2] }}<ArrowDown aria-hidden="true" /></h3>
+      <div
+        v-for="[degree, type, school] in education"
+        :key="degree"
+        class="row education"
+      >
+        <strong>{{ type }}</strong>
+        <p>
+          {{ degree }}<small>{{ school }}</small>
+        </p>
+      </div>
+    </section>
   </main>
-  <footer id="s2">
+  <footer id="s3">
     <h3>
-      {{ sections[2]
+      {{ sections[3]
       }}<a href="#top" :aria-label="t('Voltar ao topo', 'Back to top')"
         ><ArrowUp
       /></a>
