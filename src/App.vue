@@ -23,47 +23,56 @@ const linked = "https://www.linkedin.com/in/guilherme-tischer/";
 const git = "https://github.com/guitischer";
 const sections = computed(() => [
   t("Experiência", "Experience"),
-  t("Projetos", "Projects"),
+  t("Tecnologias", "Technologies"),
   t("Contato", "Contact"),
+]);
+const experience = computed(() => [
+  {
+    title: t("Painéis e relatórios", "Dashboards and reports"),
+    body: t(
+      "Desenvolvi gráficos, filtros e exportações para que os usuários possam consultar indicadores e levar os dados para planilhas.",
+      "I built charts, filters and exports so users can explore metrics and work with the data in spreadsheets.",
+    ),
+    stack: "Java · TypeScript · PHP · Vue.js",
+  },
+  {
+    title: t("Controle de acesso", "Access control"),
+    body: t(
+      "Implementei regras de permissão em sistemas que atendem várias organizações. Ajustei tanto as validações no servidor quanto as ações disponíveis na interface.",
+      "I implemented permission rules for multi-tenant applications, adjusting both server-side checks and the actions available in the interface.",
+    ),
+    stack: "PHP · Laravel · Vue.js",
+  },
+  {
+    title: t("Telemetria e integração", "Telemetry and integration"),
+    body: t(
+      "Integrei dispositivos a serviços de monitoramento via MQTT e trabalhei na sincronização de dados entre sistemas.",
+      "I connected devices to monitoring services over MQTT and worked on data synchronization across systems.",
+    ),
+    stack: "MQTT · APIs",
+  },
+  {
+    title: t("Qualidade de software", "Software quality"),
+    body: t(
+      "Investiguei falhas, corrigi regras de negócio e escrevi testes automatizados para verificar o comportamento das aplicações a cada mudança.",
+      "I investigated defects, corrected business rules and wrote automated tests to check application behavior as the code changed.",
+    ),
+    stack: "Pest · PHP · Java · Docker",
+  },
 ]);
 const skills = computed(() => [
   [t("Especialidades", "Specialties"), "PHP · Laravel · Vue.js · TypeScript"],
   [
-    t("Experiência profissional", "Professional experience"),
-    "Java · Dart · JavaScript · React · C · Rust",
+    t("Interfaces web", "Web interfaces"),
+    "JavaScript · React · Inertia.js · Tailwind CSS",
   ],
   [
-    t("Conhecimentos complementares", "Additional skills"),
-    "Next.js · React Native · Node.js · Spring Boot · Prisma · PostgreSQL · Docker · Tailwind CSS · HTML · CSS · Bulma · Git",
-  ],
-]);
-const projects = computed(() => [
-  [
-    "Desafio Cooperativismo",
-    "desafio-cooperativismo",
-    t(
-      "API para abrir sessões de votação em assembleias e apurar os votos.",
-      "An API to open voting sessions and tally votes at cooperative meetings.",
-    ),
-    "Java · Spring Boot · PostgreSQL",
+    t("Linguagens e dados", "Languages and data"),
+    "Java · Dart · C · Rust · SQL",
   ],
   [
-    "Find Your Duo",
-    "nlw-esports-web",
-    t(
-      "Projeto da NLW para conectar jogadores pelo jogo e pelos horários em comum.",
-      "An NLW project to match players by game and availability.",
-    ),
-    "React · TypeScript · Node.js",
-  ],
-  [
-    "Waiter App",
-    "waiter-app",
-    t(
-      "Projeto de curso com painel para acompanhar pedidos da cozinha até a entrega.",
-      "A course project with a dashboard to track orders from kitchen to delivery.",
-    ),
-    "React · TypeScript",
+    t("Integração e testes", "Integration and testing"),
+    "MQTT · Docker · Pest · Git",
   ],
 ]);
 watchEffect(() => {
@@ -82,14 +91,6 @@ function toggleTheme() {
 function printCV() {
   window.print();
 }
-const votes = ref([6, 4]);
-const evening = ref(false);
-const stage = ref(0);
-const stages = computed(() => [
-  t("Recebido", "Received"),
-  t("Em preparo", "Preparing"),
-  t("Pronto", "Ready"),
-]);
 </script>
 <template>
   <header id="top" class="flex items-center justify-between">
@@ -123,8 +124,8 @@ const stages = computed(() => [
         <p>
           {{
             t(
-              "Desenvolvo aplicações web com PHP e Laravel no back-end, Vue.js e TypeScript no front-end.",
-              "I build web applications with PHP and Laravel on the back end and Vue.js and TypeScript on the front end.",
+              "Crio aplicações web com Laravel, Vue.js e TypeScript. Trabalho da integração de dispositivos à visualização dos dados, com apoio de inteligência artificial no desenvolvimento.",
+              "I build web applications with Laravel, Vue.js and TypeScript. My work spans device integration and data visualization, with AI-assisted development.",
             )
           }}
         </p>
@@ -148,95 +149,26 @@ const stages = computed(() => [
       </figure>
     </div>
     <section id="s0">
-      <h3><span>01</span>{{ sections[0] }}<ArrowDown /></h3>
+      <h3>{{ sections[0] }}<ArrowDown aria-hidden="true" /></h3>
+      <article v-for="item in experience" :key="item.title" class="row">
+        <h4>{{ item.title }}</h4>
+        <div>
+          <p>{{ item.body }}</p>
+          <small>{{ item.stack }}</small>
+        </div>
+      </article>
+    </section>
+    <section id="s1">
+      <h3>{{ sections[1] }}<ArrowDown aria-hidden="true" /></h3>
       <div v-for="[name, list] in skills" :key="name" class="row">
         <strong>{{ name }}</strong>
         <p>{{ list }}</p>
       </div>
     </section>
-    <section id="s1">
-      <h3>
-        <span>02</span>{{ t("Projetos de estudo", "Learning projects")
-        }}<ArrowDown />
-      </h3>
-      <article
-        v-for="([name, path, desc, stack], index) in projects"
-        :key="path"
-      >
-        <a :href="git + '/' + path" class="row project">
-          <strong>{{ name }}</strong>
-          <div>
-            {{ desc }}<small>{{ stack }}</small>
-          </div>
-          <ArrowUpRight />
-        </a>
-        <details>
-          <summary>{{ t("Explorar simulação", "Explore simulation") }}</summary>
-          <div class="demo">
-            <small>{{
-              t(
-                "Exemplo interativo com dados fictícios",
-                "Interactive example with sample data",
-              )
-            }}</small>
-            <template v-if="index === 0">
-              <p>{{ t("Aprovar a proposta?", "Approve the proposal?") }}</p>
-              <meter
-                min="0"
-                :max="votes[0] + votes[1]"
-                :value="votes[0]"
-                class="w-full"
-                :aria-label="t('Votos a favor', 'Votes in favor')"
-              />
-              <button
-                v-for="(label, i) in [t('Sim', 'Yes'), t('Não', 'No')]"
-                :key="i"
-                @click="votes[i]++"
-              >
-                {{ label }} · {{ votes[i] }}
-              </button>
-            </template>
-            <template v-else-if="index === 1">
-              <p>{{ t("Quando você joga?", "When do you play?") }}</p>
-              <button
-                v-for="(time, i) in ['14:00', '20:00']"
-                :key="time"
-                :aria-pressed="evening === !!i"
-                @click="evening = !!i"
-              >
-                {{ time }}
-              </button>
-              <p aria-live="polite">
-                {{ t("Dupla disponível", "Available teammate") }} ·
-                {{ evening ? "Léo · 19:00–22:00" : "Ana · 13:00–16:00" }}
-              </p>
-            </template>
-            <template v-else>
-              <p aria-live="polite">
-                {{ t("Mesa", "Table") }} 04 · {{ stages[stage] }}
-              </p>
-              <progress
-                class="block w-full"
-                :value="stage + 1"
-                max="3"
-                :aria-label="stages[stage]"
-              />
-              <button @click="stage = (stage + 1) % 3">
-                {{
-                  stage === 2
-                    ? t("Novo pedido", "New order")
-                    : t("Avançar pedido", "Advance order")
-                }}
-              </button>
-            </template>
-          </div>
-        </details>
-      </article>
-    </section>
   </main>
   <footer id="s2">
     <h3>
-      <span>03</span>{{ sections[2]
+      {{ sections[2]
       }}<a href="#top" :aria-label="t('Voltar ao topo', 'Back to top')"
         ><ArrowUp
       /></a>

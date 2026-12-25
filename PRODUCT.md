@@ -24,17 +24,17 @@ Desenvolvedor full stack com especialidades em PHP, Laravel, Vue.js e TypeScript
 
 ## Capabilities and Constraints
 
-Página única responsiva em português e inglês com detecção do idioma do navegador e seleção manual. Temas claro e escuro, movimentos discretos e demonstrações visuais de projetos.
+Página única responsiva em português e inglês com detecção do idioma do navegador e seleção manual. Temas claro e escuro, movimentos discretos e paleta azul cobalto.
 
 Currículo bilíngue com impressão e opção de salvar em PDF. O contato principal é o [LinkedIn de Guilherme](https://www.linkedin.com/in/guilherme-tischer/).
 
 ## Evidence on Hand
 
-Usar a foto do LinkedIn fornecida por Guilherme. Priorizar sua apresentação e experiência profissional. Os projetos pessoais de https://github.com/guitischer são secundários. O currículo público é de 2022. Omitir datas, empregador e resultados sem confirmação atual.
+Usar a foto do LinkedIn fornecida por Guilherme. Priorizar sua apresentação e experiência profissional. Destacar entregas profissionais e desenvolvimento assistido por IA. Omitir projetos de estudo. O currículo público é de 2022. Omitir datas, empregador e resultados sem confirmação atual.
 
 ## Product Principles
 
 - Associar as competências a entregas concretas sempre que possível.
-- Distinguir especialidades, experiência profissional e conhecimentos complementares sem notas ou porcentagens.
+- Relacionar as tecnologias às entregas, sem notas ou porcentagens.
 - Preservar a confidencialidade de código, clientes e informações internas em todo o material público.
 - Manter o site gratuito para o proprietário.
